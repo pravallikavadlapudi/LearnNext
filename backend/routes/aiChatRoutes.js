@@ -1,0 +1,11 @@
+
+import express from "express";
+import { chatWithAI } from "../controllers/aiChatController.js";
+import { protect } from "../middleware/authMiddleware.js";
+
+const router = express.Router();
+
+// Authenticated users can access LearnNext AI
+router.post("/", protect, chatWithAI);
+
+export default router;
